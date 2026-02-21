@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORDAEU — Financial Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset & Root ──────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:           #0d1117;
+    --surface:      #161b22;
+    --surface2:     #1c2330;
+    --border:       #2a3441;
+    --gold:         #d4a853;
+    --gold-dim:     #a07838;
+    --gold-glow:    rgba(212,168,83,0.12);
+    --text:         #e8edf3;
+    --text-muted:   #7a8a9a;
+    --text-dim:     #4a5a6a;
+    --accent:       #3b82f6;
+    --accent-dim:   rgba(59,130,246,0.15);
+    --user-bg:      #1a2535;
+    --agent-bg:     #141920;
+    --success:      #34d399;
+    --warn:         #fbbf24;
+    --radius:       14px;
+    --radius-sm:    8px;
+    --shadow:       0 4px 24px rgba(0,0,0,0.4);
+    --shadow-gold:  0 0 30px rgba(212,168,83,0.08);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+
+  /* ── Layout ────────────────────────────────────────────────────── */
+  .app {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100vh;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ── Header ────────────────────────────────────────────────────── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0 14px;
+    border-bottom: 1px solid var(--border);
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #1a2535 0%, #0d1824 100%);
+    border: 1px solid var(--gold-dim);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-gold);
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg { width: 20px; height: 20px; }
+
+  .logo-text h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+  }
+
+  .logo-text span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    transition: all 0.3s ease;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    transition: background 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .status-dot.online { background: var(--success); box-shadow: 0 0 6px var(--success); }
+  .status-dot.thinking { background: var(--gold); animation: statusPulse 1s ease-in-out infinite; }
+
+  /* ── Messages ──────────────────────────────────────────────────── */
+  .messages {
+    overflow-y: auto;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-behavior: smooth;
+  }
+
+  .messages::-webkit-scrollbar { width: 4px; }
+  .messages::-webkit-scrollbar-track { background: transparent; }
+  .messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  /* ── Message Row ───────────────────────────────────────────────── */
+  .msg-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    animation: msgIn 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .msg-row.user { flex-direction: row-reverse; }
+
+  /* ── Avatars ───────────────────────────────────────────────────── */
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    top: 2px;
+  }
+
+  .avatar-agent {
+    background: linear-gradient(135deg, #1a2535 0%, #0e1820 100%);
+    border: 1px solid var(--gold-dim);
+    box-shadow: var(--shadow-gold);
+  }
+
+  .avatar-user {
+    background: linear-gradient(135deg, #1e3a5f 0%, #112840 100%);
+    border: 1px solid rgba(59,130,246,0.3);
+    box-shadow: 0 0 16px rgba(59,130,246,0.08);
+  }
+
+  .avatar svg { width: 18px; height: 18px; }
+
+  /* ── Bubbles ───────────────────────────────────────────────────── */
+  .bubble {
+    max-width: 72%;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 14.5px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .bubble-agent {
+    background: var(--agent-bg);
+    border: 1px solid var(--border);
+    border-top-left-radius: 4px;
+    color: var(--text);
+  }
+
+  .bubble-user {
+    background: var(--user-bg);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-top-right-radius: 4px;
+    color: var(--text);
+  }
+
+  /* Labels */
+  .bubble-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .label-agent { color: var(--gold-dim); }
+  .label-user  { color: rgba(59,130,246,0.7); }
+
+  /* Bubble text formatting */
+  .bubble p { margin-bottom: 8px; }
+  .bubble p:last-child { margin-bottom: 0; }
+
+  .bubble strong { color: var(--gold); font-weight: 600; }
+
+  .bubble .highlight {
+    display: inline-block;
+    background: rgba(212,168,83,0.08);
+    border: 1px solid rgba(212,168,83,0.2);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    margin: 1px 2px;
+  }
+
+  /* Metadata row below bubble */
+  .meta {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 5px;
+    font-family: 'DM Mono', monospace;
+    padding: 0 4px;
+  }
+  .msg-row.user .meta { text-align: right; }
+
+  /* ── Welcome card ──────────────────────────────────────────────── */
+  .welcome {
+    background: linear-gradient(135deg, var(--surface) 0%, #111820 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.5;
+  }
+
+  .welcome h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .welcome h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .welcome p {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quick-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .quick-btn:hover {
+    border-color: var(--gold-dim);
+    color: var(--gold);
+    background: var(--gold-glow);
+    transform: translateY(-1px);
+  }
+
+  /* ── Thinking Indicator ────────────────────────────────────────── */
+  .thinking-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    animation: msgIn 0.35s ease both;
+  }
+
+  .thinking-bubble {
+    background: var(--agent-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    border-top-left-radius: 4px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 160px;
+  }
+
+  .thinking-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Three-dot processing animation */
+  .dots-processing {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    height: 18px;
+  }
+
+  .dots-processing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    animation: dotBounce 1.2s ease-in-out infinite;
+  }
+
+  .dots-processing span:nth-child(2) { animation-delay: 0.2s; }
+  .dots-processing span:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Circular thinking animation */
+  .thinking-ring {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ring-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .thinking-text {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    animation: textFade 2s ease-in-out infinite;
+  }
+
+  /* ── Input Area ────────────────────────────────────────────────── */
+  .input-area {
+    padding: 16px 0 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .input-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 10px 10px 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .input-wrap:focus-within {
+    border-color: var(--gold-dim);
+    box-shadow: 0 0 0 3px var(--gold-glow);
+  }
+
+  textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+    resize: none;
+    max-height: 140px;
+    min-height: 24px;
+    overflow-y: auto;
+  }
+
+  textarea::placeholder { color: var(--text-dim); }
+
+  textarea::-webkit-scrollbar { width: 3px; }
+  textarea::-webkit-scrollbar-thumb { background: var(--border); }
+
+  .send-btn {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #c49640 0%, #a07838 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(192,150,64,0.3);
+  }
+
+  .send-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(192,150,64,0.4);
+    background: linear-gradient(135deg, #d4a853 0%, #b08848 100%);
+  }
+
+  .send-btn:active { transform: translateY(0); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .send-btn svg { width: 16px; height: 16px; }
+
+  .input-hint {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .input-hint kbd {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: inherit;
+    font-size: 10px;
+  }
+
+  /* ── Animations ────────────────────────────────────────────────── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes dotBounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40%           { transform: translateY(-5px); opacity: 1; }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes statusPulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+  }
+
+  @keyframes textFade {
+    0%, 100% { opacity: 0.5; }
+    50%      { opacity: 1; }
+  }
+
+  /* ── Emoji / icon in bubble ────────────────────────────────────── */
+  .alert-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    margin: 6px 0;
+    font-size: 13.5px;
+  }
+
+  .alert-warn  { background: rgba(251,191,36,0.07); border-left: 3px solid var(--warn); }
+  .alert-ok    { background: rgba(52,211,153,0.07); border-left: 3px solid var(--success); }
+  .alert-info  { background: rgba(59,130,246,0.07); border-left: 3px solid var(--accent); }
+
+  /* ── User ID pill ──────────────────────────────────────────────── */
+  .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #93c5fd;
+    transition: all 0.3s ease;
+  }
+
+  .user-pill.guest { background: rgba(120,120,120,0.1); border-color: rgba(120,120,120,0.2); color: var(--text-dim); }
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Header ─────────────────────────────────────────────────── -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">
+        <!-- Abstract financial graph icon -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 17L8 12L12 15L17 9L21 12" stroke="#d4a853" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="21" cy="12" r="1.5" fill="#d4a853"/>
+          <circle cx="3"  cy="17" r="1.5" fill="#d4a853" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>ORDAEU</h1>
+        <span>Self-Improving Financial Assistant</span>
+      </div>
+    </div>
+    <div class="status-bar" id="statusBar">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Connecting…</span>
+      <span style="color:var(--border)">│</span>
+      <div class="user-pill guest" id="userPill">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span id="userLabel">guest</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Messages ───────────────────────────────────────────────── -->
+  <div class="messages" id="messages">
+    <!-- Welcome card -->
+    <div class="welcome" id="welcomeCard">
+      <h2>Good to see you. <em>Let's talk money.</em></h2>
+      <p>I'm ORDAEU — your persistent, self-improving financial assistant. I remember your goals, track your progress, and adapt to help you make smarter decisions over time.</p>
+      <div class="quick-actions">
+        <button class="quick-btn" onclick="send('register')">📋 Create account</button>
+        <button class="quick-btn" onclick="send('login')">🔑 Log in</button>
+        <button class="quick-btn" onclick="send('Help me create a budget')">💰 Build a budget</button>
+        <button class="quick-btn" onclick="send('Check my financial health')">📊 Health check</button>
+        <button class="quick-btn" onclick="send('I want to buy something expensive')">🛒 Buying advice</button>
+        <button class="quick-btn" onclick="send('Help me pay off debt faster')">📉 Debt strategy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Input ───────────────────────────────────────────────────── -->
+  <div class="input-area">
+    <div class="input-wrap">
+      <textarea
+        id="input"
+        placeholder="Ask me anything about your finances…"
+        rows="1"
+        autofocus
+      ></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send (Enter)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2" fill="white" stroke="none"/>
+        </svg>
+      </button>
+    </div>
+    <div class="input-hint">
+      Press <kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> for new line
+    </div>
+  </div>
+
+</div>
+
+<!-- ── SVG Templates ───────────────────────────────────────────────── -->
+<svg style="display:none">
+  <symbol id="icon-agent" viewBox="0 0 24 24" fill="none">
+    <!-- Hexagonal AI icon -->
+    <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" stroke="#d4a853" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="12" cy="12" r="3" stroke="#d4a853" stroke-width="1.5"/>
+    <line x1="12" y1="9" x2="12" y2="6" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="12" y1="18" x2="12" y2="15" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="9" y1="10.5" x2="6.6" y2="9.1" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="17.4" y1="14.9" x2="15" y2="13.5" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="9" y1="13.5" x2="6.6" y2="14.9" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="17.4" y1="9.1" x2="15" y2="10.5" stroke="#d4a853" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="icon-user" viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="8" r="4" stroke="#60a5fa" stroke-width="1.5"/>
+    <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<script>
+const messagesEl = document.getElementById('messages');
+const inputEl    = document.getElementById('input');
+const sendBtn    = document.getElementById('sendBtn');
+const statusDot  = document.getElementById('statusDot');
+const statusText = document.getElementById('statusText');
+const userPill   = document.getElementById('userPill');
+const userLabel  = document.getElementById('userLabel');
+
+let thinking = false;
+
+// ── Auto-resize textarea ───────────────────────────────────────────
+inputEl.addEventListener('input', () => {
+  inputEl.style.height = 'auto';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + 'px';
+});
+
+// ── Enter to send ──────────────────────────────────────────────────
+inputEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+
+// ── Status check on load ───────────────────────────────────────────
+async function checkStatus() {
+  try {
+    const r = await fetch('/status');
+    const d = await r.json();
+    setStatus('online', d.rag_ready ? 'RAG ready' : 'Online');
+    updateUser(d.user_id);
+  } catch {
+    setStatus('offline', 'Offline');
+  }
+}
+
+function setStatus(state, label) {
+  statusDot.className = 'status-dot ' + (state === 'online' ? 'online' : state === 'thinking' ? 'thinking' : '');
+  statusText.textContent = label;
+}
+
+function updateUser(uid) {
+  userLabel.textContent = uid || 'guest';
+  userPill.className = 'user-pill' + (uid && uid !== 'guest' ? '' : ' guest');
+}
+
+// ── Quick-send helper ──────────────────────────────────────────────
+function send(text) {
+  inputEl.value = text;
+  sendMessage();
+}
+
+// ── Core send ─────────────────────────────────────────────────────
+async function sendMessage() {
+  const text = inputEl.value.trim();
+  if (!text || thinking) return;
+
+  // Hide welcome card on first message
+  const welcome = document.getElementById('welcomeCard');
+  if (welcome) welcome.style.display = 'none';
+
+  // Append user bubble
+  appendMessage('user', text);
+  inputEl.value = '';
+  inputEl.style.height = 'auto';
+
+  // Show thinking indicator
+  thinking = true;
+  sendBtn.disabled = true;
+  setStatus('thinking', 'Thinking…');
+  const thinkId = showThinking();
+
+  try {
+    const res  = await fetch('/chat', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ message: text }),
+    });
+    const data = await res.json();
+
+    removeThinking(thinkId);
+
+    if (data.error) {
+      appendMessage('agent', '⚠️ ' + data.error);
+    } else {
+      appendMessage('agent', data.response);
+      updateUser(data.user_id);
+    }
+    setStatus('online', data.user_id && data.user_id !== 'guest' ? 'Logged in' : 'Online');
+  } catch (err) {
+    removeThinking(thinkId);
+    appendMessage('agent', '⚠️ Could not reach the server. Make sure the Flask server is running.');
+    setStatus('offline', 'Offline');
+  }
+
+  thinking = false;
+  sendBtn.disabled = false;
+  inputEl.focus();
+}
+
+// ── Append a message bubble ────────────────────────────────────────
+function appendMessage(role, text) {
+  const row = document.createElement('div');
+  row.className = 'msg-row ' + role;
+
+  // Avatar
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar avatar-' + role;
+  avatar.innerHTML = `<svg><use href="#icon-${role}"/></svg>`;
+
+  // Bubble
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble bubble-' + role;
+
+  const label = document.createElement('div');
+  label.className = 'bubble-label label-' + role;
+  label.textContent = role === 'agent' ? 'ORDAEU' : 'YOU';
+  bubble.appendChild(label);
+
+  const content = document.createElement('div');
+  content.innerHTML = formatText(text);
+  bubble.appendChild(content);
+
+  // Meta timestamp
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.textContent = now();
+
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;flex-direction:column;max-width:72%';
+  wrap.appendChild(bubble);
+  wrap.appendChild(meta);
+
+  if (role === 'user') {
+    row.appendChild(wrap);
+    row.appendChild(avatar);
+  } else {
+    row.appendChild(avatar);
+    row.appendChild(wrap);
+  }
+
+  messagesEl.appendChild(row);
+  scrollBottom();
+}
+
+// ── Format plain text → styled HTML ──────────────────────────────
+function formatText(raw) {
+  // Escape HTML first
+  let s = raw
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;');
+
+  // Dollar amounts → gold highlight
+  s = s.replace(/\$[\d,]+(?:\.\d{2})?/g, m => `<span class="highlight">${m}</span>`);
+
+  // Percentages → gold highlight
+  s = s.replace(/(\d+(?:\.\d+)?%)/g, m => `<span class="highlight">${m}</span>`);
+
+  // User IDs (8-char hex-like)
+  s = s.replace(/\b([a-f0-9]{8})\b/g, m => `<span class="highlight">${m}</span>`);
+
+  // 🔴 🟡 ✅ alert lines
+  s = s.replace(/(🔴[^\n]+)/g, '<div class="alert-line alert-warn">$1</div>');
+  s = s.replace(/(🟡[^\n]+)/g, '<div class="alert-line alert-warn">$1</div>');
+  s = s.replace(/(✅[^\n]+)/g, '<div class="alert-line alert-ok">$1</div>');
+  s = s.replace(/(ℹ️[^\n]+)/g, '<div class="alert-line alert-info">$1</div>');
+
+  // Bold **text**
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+  // Line breaks → paragraphs
+  const paras = s.split(/\n\n+/).filter(p => p.trim());
+  if (paras.length > 1) {
+    return paras.map(p => `<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+  }
+  return `<p>${s.replace(/\n/g,'<br>')}</p>`;
+}
+
+// ── Thinking indicator ────────────────────────────────────────────
+function showThinking() {
+  const id = 'think-' + Date.now();
+
+  const row = document.createElement('div');
+  row.className = 'thinking-row';
+  row.id = id;
+
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar avatar-agent';
+  avatar.innerHTML = `<svg><use href="#icon-agent"/></svg>`;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'thinking-bubble';
+
+  bubble.innerHTML = `
+    <div class="thinking-label">ORDAEU</div>
+    <div class="thinking-ring">
+      <div class="ring-spinner"></div>
+      <span class="thinking-text" id="thinkText-${id}">Reasoning…</span>
+    </div>
+    <div class="dots-processing">
+      <span></span><span></span><span></span>
+    </div>`;
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  messagesEl.appendChild(row);
+  scrollBottom();
+
+  // Cycle through thinking states
+  const states = ['Reasoning…', 'Retrieving context…', 'Computing…', 'Crafting response…'];
+  let i = 0;
+  const interval = setInterval(() => {
+    const el = document.getElementById(`thinkText-${id}`);
+    if (el) { i = (i+1) % states.length; el.textContent = states[i]; }
+    else clearInterval(interval);
+  }, 1400);
+
+  row._interval = interval;
+  return id;
+}
+
+function removeThinking(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    if (el._interval) clearInterval(el._interval);
+    el.style.opacity = '0';
+    el.style.transform = 'scale(0.96)';
+    el.style.transition = 'all 0.2s ease';
+    setTimeout(() => el.remove(), 200);
+  }
+}
+
+// ── Helpers ───────────────────────────────────────────────────────
+function scrollBottom() {
+  requestAnimationFrame(() => { messagesEl.scrollTop = messagesEl.scrollHeight; });
+}
+
+function now() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+// Init
+checkStatus();
+</script>
+</body>
+</html>

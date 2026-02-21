@@ -1,0 +1,11 @@
+{
+  "groundedness": 0.9,
+  "tool_accuracy": 0.88,
+  "task_completion": 1.0,
+  "hallucination": 0.04,
+  "iterations": 1,
+  "adaptation_events": 0,
+  "run": 4,
+  "tc": "TC002",
+  "timestamp": "2026-02-21T03:41:19.059867"
+}

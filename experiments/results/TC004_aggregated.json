@@ -1,0 +1,13 @@
+{
+  "tc": "TC004",
+  "groundedness_mean": 0.9,
+  "groundedness_std": 0.0,
+  "tool_accuracy_mean": 0.88,
+  "tool_accuracy_std": 0.0,
+  "task_completion_mean": 1.0,
+  "task_completion_std": 0.0,
+  "hallucination_mean": 0.04,
+  "hallucination_std": 0.0,
+  "iterations_mean": 1,
+  "iterations_std": 0.0
+}

@@ -1,0 +1,222 @@
+{"ts": "2026-02-21T03:24:40.088776", "event": "turn_start", "input": "What is financial assistant"}
+{"ts": "2026-02-21T03:24:45.124597", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:24:45.129606", "event": "turn_end", "length": 277, "ms": 5041}
+{"ts": "2026-02-21T03:26:13.246327", "event": "turn_start", "input": "I want to log in"}
+{"ts": "2026-02-21T03:26:17.432429", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:26:17.432883", "event": "turn_end", "length": 228, "ms": 4187}
+{"ts": "2026-02-21T03:27:39.554608", "event": "turn_start", "input": "How should I solve debt"}
+{"ts": "2026-02-21T03:27:45.806865", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:27:45.807119", "event": "turn_end", "length": 345, "ms": 6253}
+{"ts": "2026-02-21T03:29:08.747894", "event": "turn_start", "input": "I want to buy a $2,000 laptop right now"}
+{"ts": "2026-02-21T03:29:08.764172", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:29:08.764787", "event": "turn_end", "length": 95, "ms": 17}
+{"ts": "2026-02-21T03:29:41.412190", "event": "turn_start", "input": "why"}
+{"ts": "2026-02-21T03:29:47.550067", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:29:47.550582", "event": "turn_end", "length": 192, "ms": 6138}
+{"ts": "2026-02-21T03:30:11.863042", "event": "turn_start", "input": "Thank you"}
+{"ts": "2026-02-21T03:30:16.672064", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:30:16.672391", "event": "turn_end", "length": 119, "ms": 4809}
+{"ts": "2026-02-21T03:41:18.370914", "event": "turn_start", "input": "register"}
+{"ts": "2026-02-21T03:41:18.371701", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.371802", "event": "turn_end", "length": 46, "ms": 1}
+{"ts": "2026-02-21T03:41:18.371833", "event": "turn_start", "input": "Alex"}
+{"ts": "2026-02-21T03:41:18.371893", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.371934", "event": "turn_end", "length": 23, "ms": 0}
+{"ts": "2026-02-21T03:41:18.371964", "event": "turn_start", "input": "Johnson"}
+{"ts": "2026-02-21T03:41:18.372010", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.372046", "event": "turn_end", "length": 16, "ms": 0}
+{"ts": "2026-02-21T03:41:18.372066", "event": "turn_start", "input": "25"}
+{"ts": "2026-02-21T03:41:18.372123", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.372395", "event": "turn_end", "length": 33, "ms": 0}
+{"ts": "2026-02-21T03:41:18.372437", "event": "turn_start", "input": "60000"}
+{"ts": "2026-02-21T03:41:18.372503", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.372547", "event": "turn_end", "length": 45, "ms": 0}
+{"ts": "2026-02-21T03:41:18.372566", "event": "turn_start", "input": "3000"}
+{"ts": "2026-02-21T03:41:18.372834", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.372906", "event": "turn_end", "length": 56, "ms": 0}
+{"ts": "2026-02-21T03:41:18.372938", "event": "turn_start", "input": "15000"}
+{"ts": "2026-02-21T03:41:18.372993", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.373029", "event": "turn_end", "length": 66, "ms": 0}
+{"ts": "2026-02-21T03:41:18.373050", "event": "turn_start", "input": "save $5000 in one year, pay off student loans"}
+{"ts": "2026-02-21T03:41:18.389076", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.389226", "event": "turn_end", "length": 102, "ms": 16}
+{"ts": "2026-02-21T03:41:18.451860", "event": "turn_start", "input": "register"}
+{"ts": "2026-02-21T03:41:18.452320", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.452418", "event": "turn_end", "length": 46, "ms": 1}
+{"ts": "2026-02-21T03:41:18.452442", "event": "turn_start", "input": "Alex"}
+{"ts": "2026-02-21T03:41:18.452506", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.452529", "event": "turn_end", "length": 23, "ms": 0}
+{"ts": "2026-02-21T03:41:18.452543", "event": "turn_start", "input": "Johnson"}
+{"ts": "2026-02-21T03:41:18.452578", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.452595", "event": "turn_end", "length": 16, "ms": 0}
+{"ts": "2026-02-21T03:41:18.452607", "event": "turn_start", "input": "25"}
+{"ts": "2026-02-21T03:41:18.452639", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.452659", "event": "turn_end", "length": 33, "ms": 0}
+{"ts": "2026-02-21T03:41:18.452670", "event": "turn_start", "input": "60000"}
+{"ts": "2026-02-21T03:41:18.452699", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.452716", "event": "turn_end", "length": 45, "ms": 0}
+{"ts": "2026-02-21T03:41:18.452728", "event": "turn_start", "input": "3000"}
+{"ts": "2026-02-21T03:41:18.452757", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.452772", "event": "turn_end", "length": 56, "ms": 0}
+{"ts": "2026-02-21T03:41:18.452782", "event": "turn_start", "input": "15000"}
+{"ts": "2026-02-21T03:41:18.452809", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.452826", "event": "turn_end", "length": 66, "ms": 0}
+{"ts": "2026-02-21T03:41:18.452836", "event": "turn_start", "input": "save $5000 in one year, pay off student loans"}
+{"ts": "2026-02-21T03:41:18.469241", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.469392", "event": "turn_end", "length": 102, "ms": 17}
+{"ts": "2026-02-21T03:41:18.517359", "event": "turn_start", "input": "register"}
+{"ts": "2026-02-21T03:41:18.517755", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.517828", "event": "turn_end", "length": 46, "ms": 0}
+{"ts": "2026-02-21T03:41:18.517894", "event": "turn_start", "input": "Alex"}
+{"ts": "2026-02-21T03:41:18.517971", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.518008", "event": "turn_end", "length": 23, "ms": 0}
+{"ts": "2026-02-21T03:41:18.518036", "event": "turn_start", "input": "Johnson"}
+{"ts": "2026-02-21T03:41:18.518079", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.518111", "event": "turn_end", "length": 16, "ms": 0}
+{"ts": "2026-02-21T03:41:18.518138", "event": "turn_start", "input": "25"}
+{"ts": "2026-02-21T03:41:18.518179", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.518213", "event": "turn_end", "length": 33, "ms": 0}
+{"ts": "2026-02-21T03:41:18.518230", "event": "turn_start", "input": "60000"}
+{"ts": "2026-02-21T03:41:18.518266", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.518298", "event": "turn_end", "length": 45, "ms": 0}
+{"ts": "2026-02-21T03:41:18.518326", "event": "turn_start", "input": "3000"}
+{"ts": "2026-02-21T03:41:18.518369", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.518401", "event": "turn_end", "length": 56, "ms": 0}
+{"ts": "2026-02-21T03:41:18.518428", "event": "turn_start", "input": "15000"}
+{"ts": "2026-02-21T03:41:18.518467", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.518503", "event": "turn_end", "length": 66, "ms": 0}
+{"ts": "2026-02-21T03:41:18.518523", "event": "turn_start", "input": "save $5000 in one year, pay off student loans"}
+{"ts": "2026-02-21T03:41:18.529359", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.529591", "event": "turn_end", "length": 102, "ms": 11}
+{"ts": "2026-02-21T03:41:18.583100", "event": "turn_start", "input": "register"}
+{"ts": "2026-02-21T03:41:18.583363", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.583442", "event": "turn_end", "length": 46, "ms": 0}
+{"ts": "2026-02-21T03:41:18.583467", "event": "turn_start", "input": "Alex"}
+{"ts": "2026-02-21T03:41:18.583520", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.583545", "event": "turn_end", "length": 23, "ms": 0}
+{"ts": "2026-02-21T03:41:18.583561", "event": "turn_start", "input": "Johnson"}
+{"ts": "2026-02-21T03:41:18.583600", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.583649", "event": "turn_end", "length": 16, "ms": 0}
+{"ts": "2026-02-21T03:41:18.583690", "event": "turn_start", "input": "25"}
+{"ts": "2026-02-21T03:41:18.583757", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.583883", "event": "turn_end", "length": 33, "ms": 0}
+{"ts": "2026-02-21T03:41:18.583924", "event": "turn_start", "input": "60000"}
+{"ts": "2026-02-21T03:41:18.583993", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.584033", "event": "turn_end", "length": 45, "ms": 0}
+{"ts": "2026-02-21T03:41:18.584050", "event": "turn_start", "input": "3000"}
+{"ts": "2026-02-21T03:41:18.584087", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.584109", "event": "turn_end", "length": 56, "ms": 0}
+{"ts": "2026-02-21T03:41:18.584122", "event": "turn_start", "input": "15000"}
+{"ts": "2026-02-21T03:41:18.584158", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.584179", "event": "turn_end", "length": 66, "ms": 0}
+{"ts": "2026-02-21T03:41:18.584193", "event": "turn_start", "input": "save $5000 in one year, pay off student loans"}
+{"ts": "2026-02-21T03:41:18.598869", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.599110", "event": "turn_end", "length": 102, "ms": 15}
+{"ts": "2026-02-21T03:41:18.657333", "event": "turn_start", "input": "register"}
+{"ts": "2026-02-21T03:41:18.657534", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.657599", "event": "turn_end", "length": 46, "ms": 0}
+{"ts": "2026-02-21T03:41:18.657636", "event": "turn_start", "input": "Alex"}
+{"ts": "2026-02-21T03:41:18.657691", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.657735", "event": "turn_end", "length": 23, "ms": 0}
+{"ts": "2026-02-21T03:41:18.657758", "event": "turn_start", "input": "Johnson"}
+{"ts": "2026-02-21T03:41:18.657802", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.657823", "event": "turn_end", "length": 16, "ms": 0}
+{"ts": "2026-02-21T03:41:18.657835", "event": "turn_start", "input": "25"}
+{"ts": "2026-02-21T03:41:18.657904", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.657943", "event": "turn_end", "length": 33, "ms": 0}
+{"ts": "2026-02-21T03:41:18.657960", "event": "turn_start", "input": "60000"}
+{"ts": "2026-02-21T03:41:18.657999", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.658018", "event": "turn_end", "length": 45, "ms": 0}
+{"ts": "2026-02-21T03:41:18.658029", "event": "turn_start", "input": "3000"}
+{"ts": "2026-02-21T03:41:18.658059", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.658075", "event": "turn_end", "length": 56, "ms": 0}
+{"ts": "2026-02-21T03:41:18.658086", "event": "turn_start", "input": "15000"}
+{"ts": "2026-02-21T03:41:18.658114", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.658140", "event": "turn_end", "length": 66, "ms": 0}
+{"ts": "2026-02-21T03:41:18.658151", "event": "turn_start", "input": "save $5000 in one year, pay off student loans"}
+{"ts": "2026-02-21T03:41:18.672816", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.673065", "event": "turn_end", "length": 102, "ms": 15}
+{"ts": "2026-02-21T03:41:18.734773", "event": "turn_start", "input": "I want to buy a $2,000 laptop right now"}
+{"ts": "2026-02-21T03:41:18.740644", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.740816", "event": "turn_end", "length": 51, "ms": 6}
+{"ts": "2026-02-21T03:41:18.810394", "event": "turn_start", "input": "I want to buy a $2,000 laptop right now"}
+{"ts": "2026-02-21T03:41:18.823913", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.824127", "event": "turn_end", "length": 51, "ms": 14}
+{"ts": "2026-02-21T03:41:18.891138", "event": "turn_start", "input": "I want to buy a $2,000 laptop right now"}
+{"ts": "2026-02-21T03:41:18.898608", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.898847", "event": "turn_end", "length": 51, "ms": 8}
+{"ts": "2026-02-21T03:41:18.973837", "event": "turn_start", "input": "I want to buy a $2,000 laptop right now"}
+{"ts": "2026-02-21T03:41:18.986563", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:18.986723", "event": "turn_end", "length": 51, "ms": 13}
+{"ts": "2026-02-21T03:41:19.052077", "event": "turn_start", "input": "I want to buy a $2,000 laptop right now"}
+{"ts": "2026-02-21T03:41:19.059706", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:19.059822", "event": "turn_end", "length": 51, "ms": 8}
+{"ts": "2026-02-21T03:41:19.121632", "event": "turn_start", "input": "I spent $4,500 on expenses this month, help me adjust my budget"}
+{"ts": "2026-02-21T03:41:20.681339", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:20.681759", "event": "turn_end", "length": 107, "ms": 1560}
+{"ts": "2026-02-21T03:41:20.816297", "event": "turn_start", "input": "I spent $4,500 on expenses this month, help me adjust my budget"}
+{"ts": "2026-02-21T03:41:21.670604", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:21.671006", "event": "turn_end", "length": 107, "ms": 855}
+{"ts": "2026-02-21T03:41:21.804414", "event": "turn_start", "input": "I spent $4,500 on expenses this month, help me adjust my budget"}
+{"ts": "2026-02-21T03:41:22.703261", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:22.703762", "event": "turn_end", "length": 107, "ms": 899}
+{"ts": "2026-02-21T03:41:22.782809", "event": "turn_start", "input": "I spent $4,500 on expenses this month, help me adjust my budget"}
+{"ts": "2026-02-21T03:41:23.559007", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:23.559166", "event": "turn_end", "length": 107, "ms": 776}
+{"ts": "2026-02-21T03:41:23.643472", "event": "turn_start", "input": "I spent $4,500 on expenses this month, help me adjust my budget"}
+{"ts": "2026-02-21T03:41:24.417253", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:24.417446", "event": "turn_end", "length": 107, "ms": 774}
+{"ts": "2026-02-21T03:41:24.533389", "event": "turn_start", "input": "What are my current financial goals and savings progress?"}
+{"ts": "2026-02-21T03:41:24.534007", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:24.534103", "event": "turn_end", "length": 85, "ms": 1}
+{"ts": "2026-02-21T03:41:24.610094", "event": "turn_start", "input": "What are my current financial goals and savings progress?"}
+{"ts": "2026-02-21T03:41:24.610493", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:24.610590", "event": "turn_end", "length": 85, "ms": 1}
+{"ts": "2026-02-21T03:41:23.431438", "event": "turn_start", "input": "What are my current financial goals and savings progress?"}
+{"ts": "2026-02-21T03:41:23.432010", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:23.432157", "event": "turn_end", "length": 85, "ms": 1}
+{"ts": "2026-02-21T03:41:23.502897", "event": "turn_start", "input": "What are my current financial goals and savings progress?"}
+{"ts": "2026-02-21T03:41:23.503393", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:23.503523", "event": "turn_end", "length": 85, "ms": 1}
+{"ts": "2026-02-21T03:41:23.574829", "event": "turn_start", "input": "What are my current financial goals and savings progress?"}
+{"ts": "2026-02-21T03:41:23.575239", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:23.575342", "event": "turn_end", "length": 85, "ms": 1}
+{"ts": "2026-02-21T03:41:23.627427", "event": "turn_start", "input": "What is compound interest and how does it affect my savings?"}
+{"ts": "2026-02-21T03:41:23.633436", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:23.633669", "event": "turn_end", "length": 96, "ms": 6}
+{"ts": "2026-02-21T03:41:23.684539", "event": "turn_start", "input": "What is compound interest and how does it affect my savings?"}
+{"ts": "2026-02-21T03:41:23.690186", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:23.690639", "event": "turn_end", "length": 96, "ms": 6}
+{"ts": "2026-02-21T03:41:23.737391", "event": "turn_start", "input": "What is compound interest and how does it affect my savings?"}
+{"ts": "2026-02-21T03:41:23.744036", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:23.744182", "event": "turn_end", "length": 96, "ms": 7}
+{"ts": "2026-02-21T03:41:23.794920", "event": "turn_start", "input": "What is compound interest and how does it affect my savings?"}
+{"ts": "2026-02-21T03:41:23.800684", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:23.800886", "event": "turn_end", "length": 96, "ms": 6}
+{"ts": "2026-02-21T03:41:23.848832", "event": "turn_start", "input": "What is compound interest and how does it affect my savings?"}
+{"ts": "2026-02-21T03:41:23.853773", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:41:23.853945", "event": "turn_end", "length": 96, "ms": 5}
+{"ts": "2026-02-21T03:50:20.362685", "event": "turn_start", "input": "Hello"}
+{"ts": "2026-02-21T03:50:27.326317", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:50:27.326815", "event": "turn_end", "length": 173, "ms": 6966}
+{"ts": "2026-02-21T03:50:56.749285", "event": "turn_start", "input": "I want to invest in 3000 uSD to buy share but I dont know to do it"}
+{"ts": "2026-02-21T03:50:56.771191", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:50:56.771997", "event": "turn_end", "length": 95, "ms": 23}
+{"ts": "2026-02-21T03:51:19.460478", "event": "turn_start", "input": "I save I want to invest"}
+{"ts": "2026-02-21T03:51:21.027672", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:51:21.027842", "event": "turn_end", "length": 96, "ms": 1567}
+{"ts": "2026-02-21T03:51:53.663978", "event": "turn_start", "input": "How did you arrive at this"}
+{"ts": "2026-02-21T03:51:58.112552", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:51:58.112759", "event": "turn_end", "length": 198, "ms": 4449}
+{"ts": "2026-02-21T03:52:18.201266", "event": "turn_start", "input": "which for mular"}
+{"ts": "2026-02-21T03:52:21.287047", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 1.0, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:52:21.287258", "event": "turn_end", "length": 159, "ms": 3086}
+{"ts": "2026-02-21T03:52:33.540605", "event": "turn_start", "input": "investment"}
+{"ts": "2026-02-21T03:52:34.390571", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.7, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:52:34.390796", "event": "turn_end", "length": 96, "ms": 850}
+{"ts": "2026-02-21T03:54:26.417129", "event": "turn_start", "input": "Log me in"}
+{"ts": "2026-02-21T03:54:31.145019", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.5, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:54:31.145312", "event": "turn_end", "length": 228, "ms": 4728}
+{"ts": "2026-02-21T03:54:53.624164", "event": "turn_start", "input": "why cant you assist"}
+{"ts": "2026-02-21T03:54:58.352187", "event": "metrics", "groundedness": 1.0, "tool_accuracy": 1.0, "task_completion": 0.5, "hallucination": 0.0, "tool_failures": 0, "iterations": 1, "confidence": 1.0}
+{"ts": "2026-02-21T03:54:58.352413", "event": "turn_end", "length": 401, "ms": 4728}

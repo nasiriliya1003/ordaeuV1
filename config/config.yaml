@@ -1,0 +1,38 @@
+# ORDAEU Configuration - Single Source of Truth
+
+llm:
+  model: "gemini-2.5-flash"
+  base_url: "https://ai-gateway.andrew.cmu.edu/"
+  temperature: 0.1
+  max_tokens: 800
+
+embeddings:
+  model: "azure/text-embedding-3-small"
+  base_url: "https://ai-gateway.andrew.cmu.edu/"
+
+memory:
+  short_term_size: 50
+  importance_threshold: 0.7
+  cache_ttl_hours: 24
+  importance_scores:
+    profile: 1.0
+    financial_commitment: 0.9
+    goal_update: 0.8
+    purchase_decision: 0.7
+    casual_conversation: 0.2
+
+adaptation:
+  cooldown_turns: 2
+  thresholds:
+    groundedness: 0.7
+    tool_failures: 2
+    max_iterations: 5
+    hallucination: 0.3
+    confidence: 0.6
+
+paths:
+  db: "data/profiles.db"
+  chroma: "data/chroma_db"
+  docs: "src/docs"
+  cache: "cache"
+  logs: "logs"
